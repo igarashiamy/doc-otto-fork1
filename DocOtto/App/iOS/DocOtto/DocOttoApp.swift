@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct DocOttoApp: App {
     @StateObject private var model = ScanViewModel()
+    @StateObject private var dashboard = DashboardViewModel()
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab: AppTab = .scan
 
@@ -13,13 +14,10 @@ struct DocOttoApp: App {
                     .tabItem { Label("Scan", systemImage: "waveform.path.ecg") }
                     .tag(AppTab.scan)
 
-                UpcomingTabView(
-                    title: "Live Data",
-                    symbol: "speedometer",
-                    detail: "Live vehicle gauges and sensor readings will appear here."
-                )
-                .tabItem { Label("Live", systemImage: "speedometer") }
-                .tag(AppTab.live)
+                // Customizable main dashboard (Use Case #12) with live readings.
+                DashboardView(model: dashboard)
+                    .tabItem { Label("Live", systemImage: "speedometer") }
+                    .tag(AppTab.live)
 
                 UpcomingTabView(
                     title: "Scan History",

@@ -30,6 +30,7 @@ The original BLE/ELM327 Swift and Android/Java libraries remain separate transpo
 - Added 9 iOS model tests covering empty versus unknown outcomes, frozen endpoints, cancellation, stale callbacks, mode changes and report data; all passed in the iPhone simulator.
 - Built for both the simulator and physical iOS SDK without provisioning changes, and visually inspected the simulator interface.
 - Documented the verified manual gateway-IP requirement and physical-device setup in `DocOtto/App/iOS/README.md`.
+- Added the customizable main dashboard (Use Case #12) on the iOS Live tab: seven widget types, reorder/resize/add/remove, Default and Minimal presets, Save/Cancel with a discard prompt, no removal of the last widget, and one layout per vehicle saved in `UserDefaults` through a replaceable `LayoutStore`. It uses sample vehicles and simulated readings until vehicle profiles and live adapter data exist. Model and view-model XCTest cases were added. The code was written without a macOS build and needs simulator build, test and visual checks.
 - Completed an earlier development-signed build and test-device installation. Each developer must select their own signing team and test device in Xcode; first-launch trust and physical adapter communication still need verification.
 
 ## Next

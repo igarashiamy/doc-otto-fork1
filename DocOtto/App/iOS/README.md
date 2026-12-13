@@ -8,8 +8,9 @@ The app reads the VIN and pending/confirmed engine fault records, shows raw
 six-digit hexadecimal codes and status flags, and can share a local JSON report.
 A clearly marked demo lets you explore the interface without an adapter.
 The bottom navigation has four tabs: **Scan**, **Live**, **History**, and
-**Settings**. Scan contains the existing working prototype; the other tabs are
-clearly labeled placeholders. The system tab bar uses native Liquid Glass on
+**Settings**. Scan contains the existing working prototype, and Live contains the
+customizable main dashboard with sample readings. History is still a clearly
+labeled placeholder. The system tab bar uses native Liquid Glass on
 iOS 26+ and the standard tab bar on earlier supported iOS versions.
 
 The supplied duck-and-wrench artwork is the app icon and the small logo in the
@@ -47,6 +48,25 @@ if iOS has not trusted the signing developer, open **Settings > General > VPN &
 Device Management** on the iPhone and trust the developer certificate for the
 Apple Account used to sign this app, then launch Doc Otto again. This is separate
 from Developer Mode and the computer-pairing trust prompt.
+
+## Customizable dashboard (Live tab)
+
+The **Live** tab is the customizable main dashboard (Use Case #12, FR #10). It shows
+sample readings that change every second, because live adapter data isn't connected yet.
+
+- Seven widget types: Speed, Engine RPM, Throttle, Coolant Temp, Fuel Economy, Engine
+  Codes and Odometer. Odometer starts hidden.
+- Tap the slider button to customize. You can move widgets earlier or later, make
+  them wide or narrow, remove them, add hidden ones back, or pick the **Default** or
+  **Minimal** preset. Then tap **Save Layout** or **Cancel**.
+- The last remaining widget can't be removed. Cancelling with unsaved changes asks first.
+- Each car has its own layout. Two sample cars stand in until vehicle profiles exist.
+  Layouts are saved on the device in `UserDefaults`.
+
+Code: `DashboardLayout.swift` (widget rules and readings), `DashboardViewModel.swift`
+(state, saving, sample vehicles and data) and `DashboardView.swift` (the screen).
+Tests are in `DocOttoTests/DashboardTests.swift`. To save layouts to Supabase later,
+add another `LayoutStore` and pass it to `DashboardViewModel(store:)`.
 
 ## Connect to the MHD adapter
 
